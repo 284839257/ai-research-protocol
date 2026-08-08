@@ -1,0 +1,28 @@
+name: Git 修改授权检查
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  authorization:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 获取仓库内容
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 检查对话授权记录
+        run: python scripts/validate_governance.py --base-ref "origin/${{ github.base_ref }}"
+
+      - name: 运行测试
+        run: python -m unittest discover -s tests -v

@@ -18,6 +18,8 @@
 - [`evals/`](evals/)：回归测试案例和评分标准。
 - [`adapters/`](adapters/)：ChatGPT、Claude、Codex、Qoder 的接入文件。
 - [`templates/`](templates/)：可复制使用的决策记录模板。
+- [`GOVERNANCE.md`](GOVERNANCE.md)：修改 Git 前必须讨论并获得明确确认的授权制度。
+- [`authorizations/`](authorizations/)：经过脱敏的 Git 修改授权记录。
 
 ## 建议加载顺序
 
@@ -31,6 +33,10 @@
 - Qoder：把 `adapters/qoder/AGENTS.md` 放到项目根目录，或按其当前规则文件机制接入。
 
 平台能力可能变化，所以适配文件应该保持精简；核心方法论始终以 `protocol/` 为准。
+
+## 规则如何更新
+
+模型在修改任何 Git 内容前，必须先与用户讨论修改理由、范围、风险、验证和回滚方式，并获得“可以提交”或同等清晰的明确确认。确认后模型可以一次完成修改、测试、提交、推送和合并，不要求用户再去 GitHub 审批。超出已确认范围时必须停止并重新确认。详细流程见 [`GOVERNANCE.md`](GOVERNANCE.md)。
 
 ## 隐私规则
 

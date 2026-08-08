@@ -1,0 +1,26 @@
+{
+  "owner": "284839257",
+  "authorization_directory": "authorizations/approved/",
+  "authorization_required_for_git_changes": true,
+  "required_fields": [
+    "授权编号",
+    "状态",
+    "确认人",
+    "确认日期",
+    "确认来源",
+    "确认原文",
+    "授权目标",
+    "授权范围",
+    "允许操作",
+    "超范围处理"
+  ],
+  "required_sections": [
+    "## 讨论结论",
+    "## 计划修改区域",
+    "## 主要风险",
+    "## 验证计划",
+    "## 回滚方式"
+  ],
+  "confirmed_status": "已明确确认",
+  "out_of_scope_action": "停止并重新确认"
+}
