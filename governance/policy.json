@@ -1,27 +1,58 @@
 {
   "owner": "284839257",
-  "protected_paths": [
-    "GOVERNANCE.md",
-    "protocol/",
-    "memory/",
-    "evals/",
-    "templates/",
-    "adapters/"
-  ],
+  "tiers": {
+    "G0": {
+      "min_independent_reviews": 2,
+      "human_required": true,
+      "approval_method": "用户决策"
+    },
+    "G1": {
+      "min_independent_reviews": 2,
+      "human_required": false,
+      "approval_method": "独立复核"
+    },
+    "G2": {
+      "min_independent_reviews": 1,
+      "human_required": false,
+      "approval_method": "自动门禁"
+    }
+  },
+  "path_tiers": {
+    "G0": [
+      "GOVERNANCE.md",
+      "governance/",
+      "scripts/validate_governance.py",
+      ".github/workflows/",
+      ".github/CODEOWNERS",
+      "protocol/00-core.md"
+    ],
+    "G1": [
+      "protocol/",
+      "adapters/"
+    ],
+    "G2": [
+      "memory/",
+      "evals/",
+      "templates/"
+    ]
+  },
   "proposal_required_fields": [
     "提案编号",
     "状态",
     "提案人类型",
-    "要解决的问题",
-    "证据",
-    "适用范围",
-    "反例与失效条件",
-    "潜在冲突",
-    "风险与回滚方案",
-    "对应回归案例",
+    "提案人或模型",
+    "目标规则等级",
+    "审批方式",
+    "独立审查数量",
+    "独立审查结论",
+    "自动检查",
+    "是否存在未解决异议",
+    "是否触发人工升级",
     "用户最终批准",
     "批准人"
   ],
   "approved_status": "已批准",
-  "approval_value": "是"
+  "pass_value": "通过",
+  "yes_value": "是",
+  "no_value": "否"
 }
