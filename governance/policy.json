@@ -1,58 +1,26 @@
 {
   "owner": "284839257",
-  "tiers": {
-    "G0": {
-      "min_independent_reviews": 2,
-      "human_required": true,
-      "approval_method": "用户决策"
-    },
-    "G1": {
-      "min_independent_reviews": 2,
-      "human_required": false,
-      "approval_method": "独立复核"
-    },
-    "G2": {
-      "min_independent_reviews": 1,
-      "human_required": false,
-      "approval_method": "自动门禁"
-    }
-  },
-  "path_tiers": {
-    "G0": [
-      "GOVERNANCE.md",
-      "governance/",
-      "scripts/validate_governance.py",
-      ".github/workflows/",
-      ".github/CODEOWNERS",
-      "protocol/00-core.md"
-    ],
-    "G1": [
-      "protocol/",
-      "adapters/"
-    ],
-    "G2": [
-      "memory/",
-      "evals/",
-      "templates/"
-    ]
-  },
-  "proposal_required_fields": [
-    "提案编号",
+  "authorization_directory": "authorizations/approved/",
+  "authorization_required_for_git_changes": true,
+  "required_fields": [
+    "授权编号",
     "状态",
-    "提案人类型",
-    "提案人或模型",
-    "目标规则等级",
-    "审批方式",
-    "独立审查数量",
-    "独立审查结论",
-    "自动检查",
-    "是否存在未解决异议",
-    "是否触发人工升级",
-    "用户最终批准",
-    "批准人"
+    "确认人",
+    "确认日期",
+    "确认来源",
+    "确认原文",
+    "授权目标",
+    "授权范围",
+    "允许操作",
+    "超范围处理"
   ],
-  "approved_status": "已批准",
-  "pass_value": "通过",
-  "yes_value": "是",
-  "no_value": "否"
+  "required_sections": [
+    "## 讨论结论",
+    "## 计划修改区域",
+    "## 主要风险",
+    "## 验证计划",
+    "## 回滚方式"
+  ],
+  "confirmed_status": "已明确确认",
+  "out_of_scope_action": "停止并重新确认"
 }

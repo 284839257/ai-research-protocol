@@ -15,87 +15,65 @@ class GovernanceTests(unittest.TestCase):
     def setUp(self):
         self.policy = MODULE.load_policy()
 
-    def test_path_tiers(self):
-        self.assertEqual("G0", MODULE.tier_for_path("GOVERNANCE.md", self.policy))
-        self.assertEqual("G0", MODULE.tier_for_path("scripts/validate_governance.py", self.policy))
-        self.assertEqual("G1", MODULE.tier_for_path("protocol/03-evidence.md", self.policy))
-        self.assertEqual("G2", MODULE.tier_for_path("memory/error-ledger.md", self.policy))
-        self.assertIsNone(MODULE.tier_for_path("README.md", self.policy))
+    def test_git_change_without_authorization_record_fails(self):
+        errors = MODULE.validate(["README.md"], self.policy)
+        self.assertTrue(any("没有新增" in error for error in errors))
 
-    def test_highest_tier_wins(self):
-        paths = ["memory/error-ledger.md", "protocol/03-evidence.md", "GOVERNANCE.md"]
-        self.assertEqual("G0", MODULE.highest_tier(paths, self.policy))
+    def test_no_change_passes(self):
+        self.assertEqual([], MODULE.validate([], self.policy))
 
-    def test_rule_change_without_approved_proposal_fails(self):
-        errors = MODULE.validate(["protocol/03-evidence.md"], self.policy)
-        self.assertTrue(any("G1" in error and "提案" in error for error in errors))
+    def valid_record(self) -> str:
+        return """# Git 修改授权记录
 
-    def test_bootstrap_can_create_governance_without_prior_proposal(self):
-        self.assertEqual([], MODULE.validate(["GOVERNANCE.md", "protocol/00-core.md"], self.policy, bootstrap=True))
+- 授权编号：AUTH-TEST-01
+- 状态：已明确确认
+- 确认人：284839257
+- 确认日期：2026-08-08
+- 确认来源：测试对话
+- 确认原文：确认按此方案更新 Git
+- 授权目标：测试授权机制
+- 授权范围：README 和测试
+- 允许操作：修改、测试、提交和推送
+- 超范围处理：停止并重新确认
 
-    def test_pending_proposal_does_not_need_human_approval(self):
-        self.assertEqual([], MODULE.validate(["proposals/pending/.gitkeep"], self.policy))
-
-    def test_unprotected_document_change_does_not_need_proposal(self):
-        self.assertEqual([], MODULE.validate(["README.md"], self.policy))
-
-    def test_g1_and_g2_do_not_require_human_by_default(self):
-        self.assertFalse(self.policy["tiers"]["G1"]["human_required"])
-        self.assertFalse(self.policy["tiers"]["G2"]["human_required"])
-        self.assertTrue(self.policy["tiers"]["G0"]["human_required"])
-
-    def proposal_text(self, tier: str, human_approval: str = "不适用", approver: str = "") -> str:
-        method = self.policy["tiers"][tier]["approval_method"]
-        reviews = self.policy["tiers"][tier]["min_independent_reviews"]
-        return f"""# 规则变更提案
-
-- 提案编号：PROP-TEST-01
-- 状态：已批准
-- 提案人类型：AI
-- 提案人或模型：proposer-a
-- 目标规则等级：{tier}
-- 审批方式：{method}
-- 独立审查数量：{reviews}
-- 独立审查结论：通过
-- 自动检查：通过
-- 是否存在未解决异议：否
-- 是否触发人工升级：否
-- 用户最终批准：{human_approval}
-- 批准人：{approver}
-
-## 要解决的问题
+## 讨论结论
 测试。
-## 证据
+## 计划修改区域
 测试。
-## 适用范围
+## 主要风险
 测试。
-## 反例与失效条件
+## 验证计划
 测试。
-## 潜在冲突
-测试。
-## 风险与回滚方案
-测试。
-## 对应回归案例
-测试。
-## 独立审查记录
+## 回滚方式
 测试。
 """
 
-    def validate_temp_proposal(self, text: str, expected_tier: str):
+    def validate_temp_record(self, text: str):
         with tempfile.NamedTemporaryFile("w", suffix=".md", dir=ROOT / "tests", encoding="utf-8", delete=False) as handle:
             handle.write(text)
             path = Path(handle.name)
         try:
-            return MODULE.validate_proposal(path, self.policy, expected_tier, require_approval=True)
+            return MODULE.validate_authorization(path, self.policy)
         finally:
             path.unlink(missing_ok=True)
 
-    def test_g1_passes_without_human_approval_after_two_reviews(self):
-        self.assertEqual([], self.validate_temp_proposal(self.proposal_text("G1"), "G1"))
+    def test_valid_explicit_confirmation_passes(self):
+        self.assertEqual([], self.validate_temp_record(self.valid_record()))
 
-    def test_g0_still_requires_human_direction(self):
-        errors = self.validate_temp_proposal(self.proposal_text("G0"), "G0")
-        self.assertTrue(any("用户最终批准" in error for error in errors))
+    def test_ambiguous_status_fails(self):
+        text = self.valid_record().replace("状态：已明确确认", "状态：大概同意")
+        errors = self.validate_temp_record(text)
+        self.assertTrue(any("状态必须" in error for error in errors))
+
+    def test_wrong_confirmer_fails(self):
+        text = self.valid_record().replace("确认人：284839257", "确认人：model-a")
+        errors = self.validate_temp_record(text)
+        self.assertTrue(any("确认人必须" in error for error in errors))
+
+    def test_scope_expansion_rule_is_required(self):
+        text = self.valid_record().replace("超范围处理：停止并重新确认", "超范围处理：模型自行决定")
+        errors = self.validate_temp_record(text)
+        self.assertTrue(any("停止并重新确认" in error for error in errors))
 
 
 if __name__ == "__main__":

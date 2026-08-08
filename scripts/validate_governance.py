@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""按风险等级检查规则提案和放行门槛。"""
+"""检查 Git 变更是否包含结构完整的用户确认记录。"""
 
 from __future__ import annotations
 
@@ -12,7 +12,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY_PATH = ROOT / "governance" / "policy.json"
-TIER_ORDER = {"G2": 0, "G1": 1, "G0": 2}
 
 
 def load_policy() -> dict:
@@ -29,23 +28,6 @@ def changed_files(base_ref: str) -> list[str]:
     return [line.strip().replace("\\", "/") for line in result.stdout.splitlines() if line.strip()]
 
 
-def path_matches(path: str, prefix: str) -> bool:
-    return path == prefix or path.startswith(prefix.rstrip("/") + "/")
-
-
-def tier_for_path(path: str, policy: dict) -> str | None:
-    for tier in ("G0", "G1", "G2"):
-        if any(path_matches(path, prefix) for prefix in policy["path_tiers"][tier]):
-            return tier
-    return None
-
-
-def highest_tier(paths: list[str], policy: dict) -> str | None:
-    tiers = [tier_for_path(path, policy) for path in paths]
-    present = [tier for tier in tiers if tier]
-    return max(present, key=TIER_ORDER.get) if present else None
-
-
 def parse_fields(text: str) -> dict[str, str]:
     fields: dict[str, str] = {}
     for raw_line in text.splitlines():
@@ -56,77 +38,40 @@ def parse_fields(text: str) -> dict[str, str]:
     return fields
 
 
-def validate_proposal(path: Path, policy: dict, expected_tier: str | None, require_approval: bool) -> list[str]:
+def validate_authorization(path: Path, policy: dict) -> list[str]:
     errors: list[str] = []
     text = path.read_text(encoding="utf-8")
     fields = parse_fields(text)
-    for field in policy["proposal_required_fields"]:
-        if field not in fields:
-            errors.append(f"{path.relative_to(ROOT)} 缺少字段：{field}")
-    for section in (
-        "## 要解决的问题", "## 证据", "## 适用范围", "## 反例与失效条件",
-        "## 潜在冲突", "## 风险与回滚方案", "## 对应回归案例", "## 独立审查记录",
-    ):
+    for field in policy["required_fields"]:
+        if not fields.get(field):
+            errors.append(f"{path.relative_to(ROOT)} 缺少或未填写字段：{field}")
+    for section in policy["required_sections"]:
         if section not in text:
             errors.append(f"{path.relative_to(ROOT)} 缺少章节：{section}")
-    if not require_approval:
-        return errors
-
-    tier = fields.get("目标规则等级")
-    if tier not in policy["tiers"]:
-        errors.append(f"{path.relative_to(ROOT)} 目标规则等级无效")
-        return errors
-    if expected_tier and TIER_ORDER[tier] < TIER_ORDER[expected_tier]:
-        errors.append(f"{path.relative_to(ROOT)} 规则等级不能低于实际变更等级 {expected_tier}")
-    gate = policy["tiers"][tier]
-    if fields.get("状态") != policy["approved_status"]:
-        errors.append(f"{path.relative_to(ROOT)} 状态必须为“{policy['approved_status']}”")
-    if fields.get("审批方式") != gate["approval_method"]:
-        errors.append(f"{path.relative_to(ROOT)} {tier} 审批方式必须为“{gate['approval_method']}”")
-    try:
-        review_count = int(fields.get("独立审查数量", "0"))
-    except ValueError:
-        review_count = -1
-    if review_count < gate["min_independent_reviews"]:
-        errors.append(f"{path.relative_to(ROOT)} 至少需要 {gate['min_independent_reviews']} 个独立审查")
-    if fields.get("独立审查结论") != policy["pass_value"]:
-        errors.append(f"{path.relative_to(ROOT)} 独立审查尚未一致通过")
-    if fields.get("自动检查") != policy["pass_value"]:
-        errors.append(f"{path.relative_to(ROOT)} 自动检查尚未通过")
-    if fields.get("是否存在未解决异议") != policy["no_value"]:
-        errors.append(f"{path.relative_to(ROOT)} 仍有未解决异议")
-
-    escalated = fields.get("是否触发人工升级") == policy["yes_value"]
-    if gate["human_required"] or escalated:
-        if fields.get("用户最终批准") != policy["yes_value"]:
-            errors.append(f"{path.relative_to(ROOT)} 此变更需要用户最终批准")
-        if fields.get("批准人") != policy["owner"]:
-            errors.append(f"{path.relative_to(ROOT)} 批准人必须是仓库所有者 {policy['owner']}")
+    if fields.get("状态") != policy["confirmed_status"]:
+        errors.append(f"{path.relative_to(ROOT)} 状态必须为“{policy['confirmed_status']}”")
+    if fields.get("确认人") != policy["owner"]:
+        errors.append(f"{path.relative_to(ROOT)} 确认人必须是仓库所有者 {policy['owner']}")
+    if fields.get("超范围处理") != policy["out_of_scope_action"]:
+        errors.append(f"{path.relative_to(ROOT)} 超出范围时必须停止并重新确认")
     return errors
 
 
-def base_has_governance(base_ref: str) -> bool:
-    result = subprocess.run(
-        ["git", "cat-file", "-e", f"{base_ref}:GOVERNANCE.md"], cwd=ROOT,
-        capture_output=True, check=False,
-    )
-    return result.returncode == 0
-
-
-def validate(paths: list[str], policy: dict, bootstrap: bool = False) -> list[str]:
+def validate(paths: list[str], policy: dict) -> list[str]:
+    if not paths:
+        return []
+    directory = policy["authorization_directory"]
+    records = [path for path in paths if path.startswith(directory) and path.endswith(".md")]
+    content_changes = [path for path in paths if not path.startswith(directory)]
     errors: list[str] = []
-    rule_tier = highest_tier(paths, policy)
-    approved = [p for p in paths if p.startswith("proposals/approved/") and p.endswith(".md")]
-    pending_only = bool(paths) and all(
-        p.startswith("proposals/pending/") or p == "proposals/README.md" for p in paths
-    )
-    if rule_tier and not pending_only and not approved and not bootstrap:
-        errors.append(f"修改 {rule_tier} 正式规则时，必须加入 proposals/approved/ 下达到对应门槛的提案")
-    for rel in approved:
-        errors.extend(validate_proposal(ROOT / rel, policy, rule_tier, require_approval=True))
-    for rel in paths:
-        if rel.startswith("proposals/pending/") and rel.endswith(".md"):
-            errors.extend(validate_proposal(ROOT / rel, policy, None, require_approval=False))
+    if content_changes and not records:
+        errors.append("Git 内容发生变化，但本次变更没有新增 authorizations/approved/ 授权记录")
+    for rel in records:
+        path = ROOT / rel
+        if not path.exists():
+            errors.append(f"授权记录不存在：{rel}")
+        else:
+            errors.extend(validate_authorization(path, policy))
     return errors
 
 
@@ -136,17 +81,14 @@ def main() -> int:
     parser.add_argument("--changed-file", action="append", default=[], help="测试时直接传入变更路径")
     args = parser.parse_args()
     policy = load_policy()
-    base_ref = args.base_ref or "HEAD~1"
-    paths = args.changed_file or changed_files(base_ref)
-    bootstrap = bool(args.base_ref and not base_has_governance(base_ref))
-    errors = validate(paths, policy, bootstrap=bootstrap)
+    paths = args.changed_file or changed_files(args.base_ref or "HEAD~1")
+    errors = validate(paths, policy)
     if errors:
-        print("规则治理检查失败：")
+        print("Git 修改授权检查失败：")
         for error in errors:
             print(f"- {error}")
         return 1
-    mode = "（首次建立治理制度）" if bootstrap else ""
-    print(f"规则治理检查通过{mode}，共检查 {len(paths)} 个变更文件。")
+    print(f"Git 修改授权检查通过，共检查 {len(paths)} 个变更文件。")
     return 0
 
 

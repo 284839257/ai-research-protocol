@@ -18,8 +18,8 @@
 - [`evals/`](evals/)：回归测试案例和评分标准。
 - [`adapters/`](adapters/)：ChatGPT、Claude、Codex、Qoder 的接入文件。
 - [`templates/`](templates/)：可复制使用的决策记录模板。
-- [`GOVERNANCE.md`](GOVERNANCE.md)：限制模型自行修改规则的治理制度。
-- [`proposals/`](proposals/)：候选规则提案、已批准提案和被拒绝提案。
+- [`GOVERNANCE.md`](GOVERNANCE.md)：修改 Git 前必须讨论并获得明确确认的授权制度。
+- [`authorizations/`](authorizations/)：经过脱敏的 Git 修改授权记录。
 
 ## 建议加载顺序
 
@@ -36,7 +36,7 @@
 
 ## 规则如何更新
 
-AI 使用正式规则时是只读角色。发现新经验后只能在 `proposals/pending/` 提出候选修改，不能自己审查自己的提案。G1 方法规则和 G2 动态经验达到独立复核与自动检查门槛后可自动处理；只有 G0 核心原则、权限扩大、重大风险或审查冲突才交给用户。详细流程见 [`GOVERNANCE.md`](GOVERNANCE.md)。
+模型在修改任何 Git 内容前，必须先与用户讨论修改理由、范围、风险、验证和回滚方式，并获得“可以提交”或同等清晰的明确确认。确认后模型可以一次完成修改、测试、提交、推送和合并，不要求用户再去 GitHub 审批。超出已确认范围时必须停止并重新确认。详细流程见 [`GOVERNANCE.md`](GOVERNANCE.md)。
 
 ## 隐私规则
 
