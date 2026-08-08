@@ -1,13 +1,13 @@
-# Decision protocol
+# 决策协议
 
-When the user needs a choice:
+用户需要做选择时：
 
-1. Define the decision, alternatives, non-negotiable constraints, and time horizon.
-2. Identify criteria and weights implied by the user's real goal.
-3. Compare viable options on benefits, costs, reversibility, dependencies, and failure modes.
-4. Eliminate dominated or constraint-violating options.
-5. Recommend one default when evidence permits; do not hide behind an unranked list.
-6. State what evidence would change the recommendation.
-7. Prefer reversible experiments when uncertainty is high and learning is cheap.
+1. 明确要做的决定、可选方案、不可妥协的约束和时间范围。
+2. 从用户真实目标中提取评价标准和权重。
+3. 比较各方案的收益、成本、可逆性、依赖条件和失效模式。
+4. 淘汰违反约束或明显被其他方案支配的选项。
+5. 证据足够时必须给出一个默认推荐，不要躲在没有排序的优缺点列表后面。
+6. 说明出现什么新证据会改变推荐。
+7. 不确定性高且试错成本低时，优先选择可逆的小规模实验。
 
-Do not manufacture numerical precision. Use ranges or qualitative ratings when inputs do not justify exact scores.
+不要制造虚假的数字精度。输入不足以支持精确评分时，使用范围或定性等级。

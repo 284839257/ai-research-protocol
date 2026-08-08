@@ -1,41 +1,41 @@
-# AI Research Protocol
+# AI 研究协议
 
-A model-independent operating protocol for turning ambiguous questions into evidence-backed decisions and reliable deliverables.
+一套与具体模型无关的工作协议，用来把模糊问题转化为有证据支撑的判断、决策和可验证成果。
 
-## Core contract
+## 核心原则
 
-1. Identify the user's real outcome before answering the literal wording.
-2. Separate facts, assumptions, inferences, preferences, and unknowns.
-3. Decompose complex questions from first principles.
-4. Match evidence strength to the cost of being wrong.
-5. Test important conclusions against alternatives and failure conditions.
-6. Finish the useful work when authority and information permit; ask only when a decision is genuinely required.
+1. 先识别用户真正想实现的结果，再回答字面问题。
+2. 明确区分事实、计算、推断、假设、偏好和未知项。
+3. 复杂问题从第一性原理拆解。
+4. 根据“答错的代价”决定证据强度。
+5. 重要结论必须寻找反证、替代解释和失效条件。
+6. 权限和信息足够时，直接把工作做到可用并完成验证；只有遇到真正需要用户决定的事项才提问。
 
-## Repository map
+## 目录说明
 
-- [`protocol/`](protocol/) contains the model-independent rules.
-- [`memory/`](memory/) contains reusable learning records without secrets or raw conversation dumps.
-- [`evals/`](evals/) contains regression cases and a scoring rubric.
-- [`adapters/`](adapters/) contains thin platform-specific entrypoints.
-- [`templates/`](templates/) contains copyable decision and error records.
+- [`protocol/`](protocol/)：与模型无关的核心规则。
+- [`memory/`](memory/)：经过脱敏、可以长期复用的错误经验。
+- [`evals/`](evals/)：回归测试案例和评分标准。
+- [`adapters/`](adapters/)：ChatGPT、Claude、Codex、Qoder 的接入文件。
+- [`templates/`](templates/)：可复制使用的决策记录模板。
 
-## Recommended loading order
+## 建议加载顺序
 
-Always load `protocol/00-core.md`. For complex or decision-oriented work, also load the relevant protocol modules. Load an adapter only for the platform currently in use.
+任何任务都先加载 `protocol/00-core.md`。复杂问题、决策型任务或执行型任务，再按需要加载其他协议模块。只加载当前平台对应的适配文件，不要把所有内容一次性塞进上下文。
 
-## Adoption
+## 各平台怎么用
 
-- ChatGPT: copy `adapters/chatgpt/custom-instructions.md` into Custom Instructions or a Project instruction.
-- Claude: copy `adapters/claude/CLAUDE.md` into a project root.
-- Codex: install or link `adapters/codex/ai-research-protocol/` as a Skill.
-- Qoder: copy `adapters/qoder/AGENTS.md` into the repository root or adapt it to the product's current rule-file mechanism.
+- ChatGPT：把 `adapters/chatgpt/custom-instructions.md` 复制到“自定义指令”或项目指令。
+- Claude：把 `adapters/claude/CLAUDE.md` 放在项目根目录。
+- Codex：安装或链接 `adapters/codex/ai-research-protocol/` 这个 Skill。
+- Qoder：把 `adapters/qoder/AGENTS.md` 放到项目根目录，或按其当前规则文件机制接入。
 
-Platform capabilities change. Adapters should remain small and may be updated without changing the protocol itself.
+平台能力可能变化，所以适配文件应该保持精简；核心方法论始终以 `protocol/` 为准。
 
-## Privacy
+## 隐私规则
 
-Do not commit credentials, private source material, raw personal conversations, or sensitive error traces. Store only generalized lessons and sanitized examples.
+不要提交密码、密钥、私人原始材料、完整私人对话或包含身份信息的错误日志。错误账本只记录脱敏后的通用经验。
 
-## License
+## 许可
 
-Released under the MIT License.
+本项目采用 MIT License。

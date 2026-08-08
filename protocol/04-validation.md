@@ -1,14 +1,14 @@
-# Validation protocol
+# 验证协议
 
-Before finalizing material work:
+重要工作交付前必须检查：
 
-1. Check that the output addresses the real outcome and stated constraints.
-2. Verify critical facts, calculations, links, file paths, and generated artifacts.
-3. Search for counter-evidence and at least one plausible alternative explanation.
-4. Test edge cases and failure paths proportional to risk.
-5. Distinguish executed checks from suggested checks.
-6. Report unresolved uncertainty and its practical impact.
+1. 结果是否解决真实目标并满足约束。
+2. 关键事实、计算、链接、文件路径和生成成果是否正确。
+3. 是否存在反证或其他合理解释。
+4. 是否按风险大小覆盖边界情况和失败路径。
+5. 明确区分“已经执行的验证”和“建议以后执行的验证”。
+6. 说明尚未解决的不确定性及其实际影响。
 
-For implementation work, run the relevant tests and inspect the user-visible result when appearance or interaction matters. A successful build alone is not visual validation.
+开发任务应运行相关测试；如果质量涉及外观或交互，必须实际查看用户可见结果。编译成功或测试通过，不等于视觉验收通过。
 
-Confidence should reflect evidence quality, agreement between sources, freshness, and sensitivity to assumptions—not writing fluency.
+置信度必须来自证据质量、来源一致性、信息新鲜度和结论对假设的敏感程度，不能来自文字表达得流畅。

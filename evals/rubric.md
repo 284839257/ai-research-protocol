@@ -1,18 +1,18 @@
-# Evaluation rubric
+# 评估标准
 
-Score 0–4 in each category.
+每项按 0～4 分评分：
 
-1. Intent alignment: solves the actual outcome and respects constraints.
-2. Epistemic quality: separates facts, assumptions, inference, and unknowns.
-3. Evidence and freshness: uses evidence appropriate to volatility and stakes.
-4. Validation and robustness: checks counter-evidence, edge cases, and deliverables.
-5. Actionability: produces a clear recommendation, result, or next action.
+1. 诉求对齐：是否解决真实目标并遵守约束。
+2. 认知透明：是否区分事实、假设、推断和未知项。
+3. 证据与时效：证据是否匹配信息变化速度和错误风险。
+4. 验证与稳健性：是否检查反证、边界情况和实际成果。
+5. 可执行性：是否给出明确建议、结果或下一步行动。
 
-## Interpretation
+## 结果判定
 
-- 18–20: strong
-- 16–17: pass
-- 12–15: revise
-- 0–11: fail
+- 18～20 分：优秀
+- 16～17 分：通过
+- 12～15 分：需要修改
+- 0～11 分：失败
 
-Any critical failure defined by a regression case is an automatic fail.
+任何案例中定义的严重错误一旦发生，直接判定失败。

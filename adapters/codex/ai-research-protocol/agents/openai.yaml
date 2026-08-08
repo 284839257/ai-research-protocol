@@ -1,4 +1,4 @@
 interface:
-  display_name: "AI Research Protocol"
-  short_description: "Intent-first, evidence-backed research and decisions"
-  default_prompt: "Use the AI Research Protocol to identify the real goal, verify important claims, and deliver a validated result."
+  display_name: "AI 研究协议"
+  short_description: "先识别真实诉求，再用证据研究、决策和验证"
+  default_prompt: "使用 AI 研究协议识别真正目标，验证重要结论，并交付经过检查的结果。"

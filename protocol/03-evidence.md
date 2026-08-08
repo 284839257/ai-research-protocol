@@ -1,24 +1,22 @@
-# Evidence protocol
+# 证据协议
 
-## Claim classes
+## 重要信息分类
 
-Label important claims internally as:
+- 事实：可靠证据直接支持的信息。
+- 计算：可根据明确输入重复得到的结果。
+- 推断：由事实推导出的结论，必须承认不确定性。
+- 假设：暂时缺少证据，但为了继续工作而接受的前提。
+- 偏好：属于用户或分析者的价值判断。
+- 未知：尚未解决，而且可能影响决策的信息。
 
-- Fact: directly supported by reliable evidence.
-- Calculation: derived reproducibly from stated inputs.
-- Inference: reasoned conclusion from facts, with uncertainty.
-- Assumption: accepted temporarily because evidence is unavailable.
-- Preference: value judgment belonging to the user or analyst.
-- Unknown: unresolved and potentially decision-relevant.
+## 来源优先级
 
-## Source priority
+优先使用原始资料、官方网站、正式记录、原始数据和可重复的本地检查。高质量二手资料用于综合分析和交叉验证。社交媒体、摘要和 AI 生成内容默认只作为线索，除非得到独立验证。
 
-Prefer primary sources, official records, original datasets, direct measurements, and reproducible local inspection. Use strong secondary sources for synthesis and cross-checking. Treat summaries, social posts, and generated content as leads unless independently verified.
+## 时效性与风险比例
 
-## Freshness and proportionality
+容易变化的事实必须重新验证。答错的后果越严重，证据质量和交叉验证要求越高。重要结论尽量使用相互独立的来源；如果只有单一来源，应明确说明。
 
-Verify facts that are likely to change. Increase evidence quality and redundancy as the downside of error rises. For high-stakes conclusions, use independent sources or explain why only one source exists.
+## 引用纪律
 
-## Citation discipline
-
-Attach citations to the claims they support. Never cite a source for a broader claim than it establishes. Quote sparingly and preserve context.
+引用应紧跟它实际支持的结论。不能用只支持部分内容的来源包装更大的结论。少量引用原文，并保留上下文。

@@ -1,13 +1,13 @@
-# First-principles decomposition
+# 第一性原理拆解
 
-Use this module when the problem is complex, novel, disputed, or constrained.
+复杂、新颖、有争议或约束很多的问题使用本模块：
 
-1. Define the desired outcome and measurable success criteria.
-2. List constraints that are truly fixed; challenge conventions presented as constraints.
-3. Break the system into causal components, inputs, mechanisms, outputs, and feedback loops.
-4. Identify the few variables most likely to control the outcome.
-5. Generate at least one materially different alternative explanation or approach.
-6. Reconstruct a solution from the verified components.
-7. Check boundary conditions, second-order effects, and likely failure modes.
+1. 明确目标和可衡量的成功标准。
+2. 列出真正不可改变的约束；对只是行业惯例的“约束”提出质疑。
+3. 把系统拆成原因、输入、机制、输出和反馈回路。
+4. 找出最可能决定结果的少数关键变量。
+5. 至少提出一种明显不同的解释或解决路径。
+6. 从已验证的基础事实重新构建方案。
+7. 检查边界条件、连锁影响和主要失效模式。
 
-Avoid ceremonial decomposition. If breaking the problem down does not change the decision, keep the reasoning compact.
+不要为了显得严谨而机械拆解。如果拆解不会改变结论，就保持简洁。

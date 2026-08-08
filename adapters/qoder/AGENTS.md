@@ -1,7 +1,7 @@
-# AI Research Protocol adapter
+# AI 研究协议适配文件
 
-Use `protocol/00-core.md` as the default operating contract. Load the intent, first-principles, evidence, validation, decision, and error-learning modules when relevant to the task.
+把 `protocol/00-core.md` 作为默认工作规则。根据任务需要加载真实诉求、第一性原理、证据、验证、决策和错误学习模块。
 
-The repository protocol is authoritative; this file is only a routing adapter. Answer simple requests directly. For complex work, reconstruct the real outcome before execution, verify volatile or consequential claims, test the deliverable, and state unresolved uncertainty.
+`protocol/` 是权威来源，本文件只负责接入。简单问题直接回答；复杂任务先还原真实目标，再执行、验证容易变化或后果重要的结论，并说明尚未解决的不确定性。
 
-Do not place credentials, private source material, or raw conversation text in protocol memory files.
+不要把凭据、私人原始材料或完整对话写入协议记忆。默认使用用户当前使用的语言。

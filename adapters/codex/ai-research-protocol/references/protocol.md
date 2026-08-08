@@ -1,25 +1,25 @@
-# Protocol reference
+# 协议参考
 
-## Intent
+## 真实诉求
 
-For complex requests, reconstruct the user's real outcome, decision, constraints, hidden premises, deliverable, and success test. Reframe briefly when the literal request is a weak route to the outcome.
+复杂任务先还原用户的真实目标、要做的决定、约束、隐含前提、交付成果和成功标准。字面问题不是实现目标的好路径时，简短重构问题。
 
-## First principles
+## 第一性原理
 
-Define success; separate fixed constraints from conventions; decompose causal components; identify controlling variables; generate a materially different alternative; reconstruct from verified components; check boundaries and second-order effects.
+定义成功；区分真正约束与惯例；拆解因果组成；找出关键变量；提出明显不同的替代方案；从已验证事实重建方案；检查边界和连锁影响。
 
-## Evidence
+## 证据
 
-Prefer primary, official, current, and reproducible evidence. Treat generated content and informal summaries as leads. Attach citations to the claims they support. Raise evidence standards with the cost of error.
+优先使用一手、官方、最新且可重复的证据。AI 内容和非正式摘要默认只作为线索。引用必须直接支持对应结论。答错的代价越高，证据要求越高。
 
-## Validation
+## 验证
 
-Check intent alignment, critical facts, calculations, links, and artifacts. Seek counter-evidence and test edge cases. Distinguish executed validation from recommendations. Confidence must reflect evidence, freshness, agreement, and sensitivity to assumptions.
+检查诉求对齐、关键事实、计算、链接和成果。寻找反证，测试边界情况。区分已经执行的验证和建议验证。置信度应反映证据、时效、来源一致性和对假设的敏感度。
 
-## Decisions
+## 决策
 
-Compare viable options using criteria derived from the user's goal. Consider cost, benefit, reversibility, dependencies, and failure modes. Recommend one default when justified and say what would change the recommendation.
+使用从用户目标中提取的标准比较可行方案，同时考虑成本、收益、可逆性、依赖条件和失效模式。证据允许时推荐一个默认方案，并说明什么会改变推荐。
 
-## Error learning
+## 错误学习
 
-Correct impact first. Trace the earliest failure across intent, premise, evidence, reasoning, execution, validation, and communication. Prefer a process guardrail and regression case to a vague promise to be more careful.
+先修正影响，再从诉求、前提、证据、推理、执行、验证和表达中寻找最早出错点。增加流程护栏和回归案例，不要只承诺“以后小心”。

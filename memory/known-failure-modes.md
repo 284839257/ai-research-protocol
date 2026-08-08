@@ -1,14 +1,15 @@
-# Known failure modes
+# 已知失效模式
 
-- Literal-answer trap: answering the wording while missing the intended decision.
-- Premise inheritance: accepting a false assumption embedded in the question.
-- Freshness neglect: using stale facts for a current claim.
-- Citation stretch: a source supports only part of the stated conclusion.
-- Single-source confidence: treating one account as settled evidence.
-- Fluent uncertainty: expressing a weak inference with unjustified confidence.
-- Tool-success fallacy: assuming a command, build, or generation succeeded without checking its output.
-- Build-equals-quality fallacy: treating technical completion as visual or experiential acceptance.
-- Clarification reflex: asking questions that safe investigation or a reversible assumption could resolve.
-- Option dumping: listing choices without making the recommendation the user needs.
-- Local patching: correcting a symptom without fixing the upstream process.
-- Memory contamination: storing secrets, private text, or overly specific anecdotes as reusable knowledge.
+- 字面回答陷阱：回答了提问文字，却没有解决背后的决策。
+- 继承错误前提：没有验证就接受问题中暗含的假设。
+- 忽略时效性：用过期信息回答当前问题。
+- 引用范围扩大：来源只支持部分结论，却被用来支持完整结论。
+- 单一来源过度自信：把一个来源当成已经定论。
+- 流畅造成的假确定：用肯定语气包装证据薄弱的推断。
+- 工具成功等于结果成功：命令执行了，却没有检查输出是否正确。
+- 编译等于质量：把技术完成误当成视觉或体验验收。
+- 反复确认：本可安全调查或采用可逆假设，却不断要求用户回答。
+- 只列选项不推荐：提供一堆优缺点，却不做用户需要的选择。
+- 只修症状：修复表面错误，没有修正上游流程。
+- 记忆污染：把秘密、私人内容或过度具体的个案写进长期规则。
+- 语言错配：为了所谓通用性使用用户难以维护的语言。

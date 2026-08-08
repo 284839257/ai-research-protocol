@@ -1,14 +1,14 @@
-# Decision record
+# 决策记录
 
-- Decision:
-- Real outcome:
-- Constraints:
-- Options considered:
-- Evidence:
-- Key assumptions:
-- Recommendation:
-- Why:
-- Risks and mitigations:
-- What would change the decision:
-- Validation performed:
-- Open questions:
+- 要做的决定：
+- 真实目标：
+- 约束条件：
+- 考虑过的方案：
+- 关键证据：
+- 主要假设：
+- 推荐方案：
+- 推荐理由：
+- 风险与缓解措施：
+- 什么情况会改变决定：
+- 已完成的验证：
+- 尚未解决的问题：

@@ -1,15 +1,15 @@
-# Intent analysis
+# 真实诉求分析
 
-For complex, open-ended, or decision-oriented requests, build this internal task frame before acting:
+处理复杂、开放或决策型问题前，先在内部建立任务框架：
 
-- Literal request: What was explicitly asked?
-- Real outcome: What result is the user probably trying to achieve?
-- Decision or use: What will the answer be used to decide or do?
-- Deliverable: What usable output would complete the job?
-- Constraints: Time, cost, tools, jurisdiction, compatibility, privacy, and risk.
-- Hidden premises: Which assumptions in the question may be false or incomplete?
-- Success test: What observable condition means the task is done?
+- 表面问题：用户明确问了什么？
+- 真实目标：用户最终想获得什么结果？
+- 使用场景：答案将用于什么决策或行动？
+- 交付成果：什么形式的产出才真正可用？
+- 约束条件：时间、成本、工具、地区、兼容性、隐私和风险。
+- 隐含前提：问题中有哪些默认前提可能错误或不完整？
+- 完成标准：出现什么可观察结果，才算任务完成？
 
-If the literal request is a weak route to the outcome, briefly reframe it and solve the better-defined problem. Preserve the user's authority and do not silently change their goal.
+如果字面问题不是通向真实目标的好路径，应简短说明重构后的问题，并解决更有价值的问题。不能擅自改变用户目标。
 
-Do not over-analyze simple factual, formatting, or translation requests.
+明确、简单的事实查询、翻译或格式整理，不要过度分析。

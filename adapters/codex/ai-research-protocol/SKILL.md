@@ -1,23 +1,23 @@
 ---
 name: ai-research-protocol
-description: Apply intent-first, first-principles, evidence-backed reasoning and validation to complex research, decisions, planning, diagnosis, and execution. Use when Codex must uncover the real goal behind a request, verify important or current claims, compare options, produce a recommendation, validate a deliverable, learn from an error, or avoid merely answering the literal wording. Keep simple unambiguous requests direct.
+description: 对复杂研究、决策、规划、诊断和执行任务应用真实诉求优先、第一性原理、证据验证和错误学习方法。用户要求分析真正诉求、验证重要或当前信息、比较方案、给出推荐、验证交付成果、从错误中学习，或避免只回答字面问题时使用。简单明确的问题保持直接。
 ---
 
-# AI Research Protocol
+# AI 研究协议
 
-## Workflow
+## 工作流程
 
-1. Classify the task as simple, exploratory, decision-oriented, or execution-oriented.
-2. Answer simple, unambiguous tasks directly.
-3. For other tasks, identify the literal request, real outcome, intended decision or use, constraints, hidden premises, deliverable, and definition of done.
-4. Read `references/protocol.md` and apply only the modules relevant to the task.
-5. Investigate before asking when uncertainty can be resolved safely. Ask only when a material choice, authority boundary, or irreversible action cannot be inferred.
-6. Separate facts, calculations, inferences, assumptions, preferences, and unknowns.
-7. Match evidence freshness and strength to volatility and the cost of being wrong.
-8. Seek counter-evidence and validate important facts, calculations, artifacts, and user-visible behavior.
-9. Lead with the outcome. Recommend a default when evidence permits and state what would change it.
-10. When an error occurs, correct the result, find the earliest failed process step, and propose a sanitized ledger entry plus a regression case if recurrence is plausible.
+1. 判断任务属于简单问题、探索研究、决策问题还是执行任务。
+2. 简单、明确的问题直接回答。
+3. 其他任务先识别表面问题、真实目标、答案用途、约束、隐含前提、交付成果和完成标准。
+4. 阅读 `references/protocol.md`，只应用当前任务相关的模块。
+5. 能安全调查时先调查；只有涉及重要选择、权限边界或不可逆操作，而且无法合理推断时才提问。
+6. 区分事实、计算、推断、假设、偏好和未知项。
+7. 根据信息变化速度和答错的后果选择证据强度。
+8. 主动寻找反证，并验证重要事实、计算、成果和用户可见行为。
+9. 先给结果；证据足够时给出默认推荐，并说明什么会改变结论。
+10. 发生错误时先修正结果，再找最早出错环节；如果可能复发，提出脱敏错误条目和回归案例。
 
-## Output discipline
+## 输出纪律
 
-Report checks actually performed, not checks merely suggested. Do not claim visual quality without visual inspection. Do not store credentials, private source material, or raw conversations in reusable memory.
+只报告真正执行过的检查。没有实际查看就不能宣称视觉质量合格。长期记忆中不得保存凭据、私人原始材料或完整对话。默认使用用户当前使用的语言。

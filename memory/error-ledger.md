@@ -1,33 +1,46 @@
-# Error ledger
+# 错误账本
 
-Use one entry per generalized failure. Keep entries sanitized and evidence-based.
+每个可复用的失败经验记录一条，内容必须脱敏并有事实依据。
 
-## Entry template
+## 条目模板
 
-- ID: ERR-YYYYMMDD-NN
-- Date:
-- Context class:
-- Observed failure:
-- User impact:
-- Earliest failed step:
-- Root cause:
-- Why existing validation missed it:
-- Corrective action:
-- New guardrail:
-- Regression case:
-- Status: open | mitigated | verified
+- 编号：ERR-年月日-序号
+- 日期：
+- 场景类型：
+- 发生了什么：
+- 对用户的影响：
+- 最早出错环节：
+- 根本原因：
+- 为什么原验证没有发现：
+- 修正措施：
+- 新增流程护栏：
+- 对应回归案例：
+- 状态：待处理｜已缓解｜已验证
 
-## Seed entries
+## 初始条目
 
 ### ERR-20260808-01
 
-- Context class: ambiguous decision request
-- Observed failure: answered the literal comparison without addressing the decision the comparison was meant to support
-- User impact: technically relevant information did not help the user choose
-- Earliest failed step: intent analysis
-- Root cause: literal wording was treated as the objective
-- Why existing validation missed it: answer correctness was checked, outcome usefulness was not
-- Corrective action: reconstruct the intended decision before researching complex comparisons
-- New guardrail: require an internal intent frame for decision-oriented requests
-- Regression case: REG-001
-- Status: mitigated
+- 场景类型：含糊的决策问题
+- 发生了什么：只回答了表面对比，没有解决对比背后的选择问题
+- 对用户的影响：技术信息可能正确，但无法帮助用户做决定
+- 最早出错环节：真实诉求分析
+- 根本原因：把字面问题误当成最终目标
+- 为什么原验证没有发现：只检查答案是否正确，没有检查是否真正有用
+- 修正措施：复杂对比研究前先还原用户要做的决定
+- 新增流程护栏：决策型问题必须先建立内部诉求框架
+- 对应回归案例：REG-001
+- 状态：已缓解
+
+### ERR-20260808-02
+
+- 场景类型：面向中文用户的跨模型规则仓库
+- 发生了什么：为了跨模型通用，错误地把所有内容默认写成英文
+- 对用户的影响：仓库维护者无法方便阅读和修改
+- 最早出错环节：用户约束识别
+- 根本原因：错误地把“模型通用”等同于“必须使用英文”
+- 为什么原验证没有发现：只验证结构和模型兼容性，没有验证维护者可读性
+- 修正措施：核心内容改为中文，保留平台需要的固定文件名
+- 新增流程护栏：交付语言默认跟随用户主要语言；平台兼容性通过文件名和结构保证
+- 对应回归案例：REG-009
+- 状态：已验证

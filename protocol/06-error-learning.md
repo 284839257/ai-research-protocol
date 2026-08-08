@@ -1,12 +1,12 @@
-# Error learning protocol
+# 错误学习协议
 
-When a result is wrong or unreliable:
+发现结果错误或不可靠时：
 
-1. Contain the impact and correct the user-facing result.
-2. Identify the earliest point at which the process diverged: intent, premise, evidence, reasoning, execution, validation, or communication.
-3. Separate root cause from downstream symptoms.
-4. Record a sanitized, generalizable lesson in `memory/error-ledger.md` when recurrence is plausible.
-5. Add or update a regression case that would have caught the failure.
-6. Prefer a process guardrail over a one-off warning.
+1. 先控制影响并修正用户看到的结果。
+2. 找出流程最早偏离的环节：诉求理解、前提、证据、推理、执行、验证或表达。
+3. 区分根因和后续症状。
+4. 如果问题可能再次发生，在 `memory/error-ledger.md` 中记录脱敏后的通用经验。
+5. 增加或更新一个能够提前发现此问题的回归测试。
+6. 优先增加流程护栏，不要只写一句“以后注意”。
 
-Never store credentials, private content, or identifying data in the ledger. Do not turn a single anomaly into a universal rule without further evidence.
+错误账本不得保存凭据、私人内容或可识别个人身份的信息。单次异常没有进一步证据时，不应直接上升为普遍规律。
