@@ -18,6 +18,8 @@
 - [`evals/`](evals/)：回归测试案例和评分标准。
 - [`adapters/`](adapters/)：ChatGPT、Claude、Codex、Qoder 的接入文件。
 - [`templates/`](templates/)：可复制使用的决策记录模板。
+- [`GOVERNANCE.md`](GOVERNANCE.md)：限制模型自行修改规则的治理制度。
+- [`proposals/`](proposals/)：候选规则提案、已批准提案和被拒绝提案。
 
 ## 建议加载顺序
 
@@ -31,6 +33,10 @@
 - Qoder：把 `adapters/qoder/AGENTS.md` 放到项目根目录，或按其当前规则文件机制接入。
 
 平台能力可能变化，所以适配文件应该保持精简；核心方法论始终以 `protocol/` 为准。
+
+## 规则如何更新
+
+AI 使用正式规则时是只读角色。发现新经验后只能在 `proposals/pending/` 提出候选修改，不能自行批准或直接让规则生效。正式规则修改必须经过结构化提案、反例与失效条件检查、回归测试、自动治理检查和仓库所有者最终批准。详细流程见 [`GOVERNANCE.md`](GOVERNANCE.md)。
 
 ## 隐私规则
 
