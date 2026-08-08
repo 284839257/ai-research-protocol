@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Research Protocol"
+  short_description: "Intent-first, evidence-backed research and decisions"
+  default_prompt: "Use the AI Research Protocol to identify the real goal, verify important claims, and deliver a validated result."
